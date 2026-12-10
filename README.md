@@ -23,8 +23,12 @@ content, then by appearance) and copies that file's `i` sibling.
 
 ```sh
 python3 tools/import_mse_assets.py ../card-magician/extensions/cardparts \
-    ~/mse-silver/data cardskin i --skip magic/M15/Frame/frame/fnm/il.png
+    ~/mse-silver/data cardskin i --color-name silver \
+    --skip magic/M15/Frame/frame/fnm/il.png
 ```
+
+`--color-name` matches files MSE names by color word, such as the art placeholder
+`white.jpg` -> `silver.jpg`.
 
 `fnm/ilcard.png` in the pack is red, so it is skipped.
 

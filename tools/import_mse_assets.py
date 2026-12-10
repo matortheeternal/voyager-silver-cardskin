@@ -3,10 +3,11 @@
 Card Magician's colored assets were copied from MSE styles and renamed, so
 each white asset (w.png, wl.jpg, ...) is matched to the MSE file it came from,
 exactly or by appearance. That file's sibling for the requested color key
-(wcard.jpg -> icard.jpg) is copied to the matching cardskin path.
+(wcard.jpg -> icard.jpg) is copied to the matching cardskin path. Files MSE names
+by color word (white.jpg -> silver.jpg) are matched with --color-name.
 
 Usage: python3 tools/import_mse_assets.py <cardparts> <MSE data> <cardskin> <key>
-       [--skip <cardskin path>]...
+       [--color-name <word>] [--skip <cardskin path>]...
 """
 import argparse
 import hashlib
@@ -20,6 +21,7 @@ from PIL import Image
 WHITE_ASSET = re.compile(r'^w(l?)\.(png|jpg)$')
 WHITE_SOURCE = re.compile(r'^w.*\.(png|jpg)$', re.IGNORECASE)
 LAND_SOURCE = re.compile(r'^wl', re.IGNORECASE)
+WHITE_WORD = 'white'
 SIGNATURE_SIZE = (32, 32)
 MAX_SIGNATURE_DISTANCE = 6.0
 VISIBLE_ALPHA = 16
@@ -63,12 +65,18 @@ class MseSource:
     def is_land(self):
         return bool(LAND_SOURCE.match(self.path.name))
 
-    def sibling(self, key):
-        stem = key + self.path.stem[1:]
-        for extension in IMAGE_EXTENSIONS:
-            path = self.path.with_name(stem + extension)
-            if path.exists():
-                return path
+    def sibling_stems(self, key, color_name):
+        stem = self.path.stem
+        yield key + stem[1:]
+        if color_name and stem.lower().startswith(WHITE_WORD):
+            yield color_name + stem[len(WHITE_WORD):]
+
+    def sibling(self, key, color_name=None):
+        for stem in self.sibling_stems(key, color_name):
+            for extension in IMAGE_EXTENSIONS:
+                path = self.path.with_name(stem + extension)
+                if path.exists():
+                    return path
         return None
 
 
@@ -138,10 +146,10 @@ def copy_image(source, destination):
         image.convert(mode).save(destination, quality=95)
 
 
-def import_asset(asset, sources, cardskin, key):
+def import_asset(asset, sources, cardskin, key, color_name):
     candidates = asset.ranked_sources(sources)
     for source in candidates:
-        sibling = source.sibling(key)
+        sibling = source.sibling(key, color_name)
         if not sibling:
             continue
         destination = cardskin / asset.target(key)
@@ -158,6 +166,8 @@ def parse_arguments():
     parser.add_argument('data', type=Path)
     parser.add_argument('cardskin', type=Path)
     parser.add_argument('key')
+    parser.add_argument('--color-name',
+                        help='MSE word for the color, for files named like white.jpg')
     parser.add_argument('--skip', action='append', default=[],
                         help='cardskin path whose MSE source is known to be wrong')
     return parser.parse_args()
@@ -171,7 +181,8 @@ def main():
         if target in args.skip:
             print(f'skipped  {target}')
             continue
-        status, detail = import_asset(asset, sources, args.cardskin.resolve(), args.key)
+        status, detail = import_asset(
+            asset, sources, args.cardskin.resolve(), args.key, args.color_name)
         print(f'{status:8} {target} <- {detail}')
 
 
