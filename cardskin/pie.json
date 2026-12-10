@@ -1,0 +1,48 @@
+{
+  "tiers": {
+    "primary": [
+      "remove-abilities",
+      "shrink-creature",
+      "destroy-enchantment",
+      "counter-ability",
+      "keyword-flying",
+      "keyword-first-strike",
+      "keyword-flash",
+      "keyword-defender",
+      "keyword-ward",
+      "keyword-enchant",
+      "keyword-equip"
+    ],
+    "secondary": [
+      "draw-cards",
+      "loot",
+      "discard-outlet",
+      "mill-self",
+      "counterspell",
+      "mana-dork",
+      "land-ramp",
+      "gain-life",
+      "keyword-haste",
+      "keyword-vigilance",
+      "keyword-menace",
+      "keyword-double-strike",
+      "keyword-prowess",
+      "keyword-changeling",
+      "keyword-escape",
+      "keyword-flashback",
+      "keyword-affinity",
+      "keyword-foretell",
+      "keyword-impending",
+      "keyword-sneak",
+      "keyword-warp"
+    ],
+    "tertiary": [
+      "damage-creature",
+      "damage-player",
+      "keyword-trample",
+      "keyword-lifelink",
+      "keyword-protection",
+      "reanimate"
+    ]
+  }
+}
