@@ -1,23 +1,13 @@
 # Voyager Silver cardskin
 
-A [Card Magician](https://codeberg.org/mator/card-magician) cardskin with the
+A [Card Magician](https://github.com/matortheeternal/card-magician) cardskin with the
 silver frames from the Voyager MSE pack
 ([Voyager-MTG/Full-Silver-Pack](https://github.com/Voyager-MTG/Full-Silver-Pack)).
 
-The cardskin's color key is `i`, matching the MSE pack's file names. A project
-uses it by binding one of its custom colors to it:
+The color key used for silver mana is `{i}`, same as in MSE.
 
-```yaml
-symbol: V
-name: Silver
-kind: color
-color: "#6f65a3"
-cardskin:
-  id: magic/voyager-silver
-  color: i
-```
-
-Assets the cardskin doesn't provide are recolored from the custom color.
+Support for cardskin extensions will be added in the Card Magician v1.3.0 release, set to
+come out 12/11/26.
 
 ## Layout
 
