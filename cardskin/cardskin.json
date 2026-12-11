@@ -2,7 +2,7 @@
   "id": "magic/voyager-silver",
   "name": "Voyager Silver",
   "description": "Silver frames from the Voyager MSE pack for custom colors bound to this cardskin's \"i\" color.",
-  "author": "Voyager-MTG",
+  "author": "tvpattack, Voyager-MTG, mator",
   "gameId": "magic",
   "version": "0.1.0",
   "compatibility": { "cardMagician": ">=1.3.0" },
